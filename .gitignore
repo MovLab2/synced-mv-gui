@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+output/
+mvwork_config.json
+_tmp_script.html
