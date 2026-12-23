@@ -130,6 +130,7 @@ def main():
         shutil.copyfile(image, os.path.join(INPUT_DIR,img_name))
         sp.check_call(["ffmpeg","-y","-v","error","-ss",str(start),"-t",str(dur),"-i",audio,"-c:a","flac",seg])
         sp.check_call(["ffmpeg","-y","-v","error","-loop","1","-framerate","25","-i",image,"-i",seg,
+                       "-vf","scale=trunc(iw/2)*2:trunc(ih/2)*2",
                        "-c:v","libx264","-tune","stillimage","-pix_fmt","yuv420p","-r","25","-c:a","aac","-b:a","192k","-shortest",src])
         shutil.copyfile(src, os.path.join(INPUT_DIR, os.path.basename(src)))
 
